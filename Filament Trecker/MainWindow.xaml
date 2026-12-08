@@ -5,8 +5,30 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Filament_Trecker"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
+        Title="MainWindow" Height="800" Width="1820">
+    <Grid Margin="0,0,0,-6">
+        <Rectangle HorizontalAlignment="Left" Height="77" Stroke="Black" VerticalAlignment="Top" Width="1900" Fill="#FF17233C"/>
+        <Label Content="Filament Tracker" HorizontalAlignment="Left" Height="77" Margin="10,0,0,0" VerticalAlignment="Top" Width="445" Foreground="#FFF75D1A" FontSize="48" FontFamily="Artifakt Element Black"/>
+        <ListBox HorizontalAlignment="Left" Height="592" Margin="34,161,0,0" VerticalAlignment="Top" Width="1205" d:ItemsSource="{d:SampleData ItemCount=5}"/>
+        <Rectangle HorizontalAlignment="Left" Height="51" Margin="34,110,0,0" VerticalAlignment="Top" Width="1205" Fill="#FFF75D1A"/>
+        <Label Content="Brand" HorizontalAlignment="Left" Margin="48,114,0,0" VerticalAlignment="Top" FontSize="20" FontFamily="Yu Gothic UI Semibold"/>
+        <Label Content="Material" HorizontalAlignment="Left" Margin="181,114,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.218,-0.029" FontSize="20" FontFamily="Yu Gothic UI Semibold"/>
+        <Label Content="Label" HorizontalAlignment="Left" Margin="294,114,0,0" VerticalAlignment="Top" FontFamily="Yu Gothic UI Semibold" FontSize="20"/>
+        <Label Content="Color" HorizontalAlignment="Left" Margin="450,114,0,0" VerticalAlignment="Top" FontFamily="Yu Gothic UI Semibold" FontSize="20"/>
+        <Label Content="Left (g)" HorizontalAlignment="Left" Margin="623,114,0,0" VerticalAlignment="Top" FontFamily="Yu Gothic UI Semibold" FontSize="20"/>
+        <Label Content="Price (€)" HorizontalAlignment="Left" Margin="766,114,0,0" VerticalAlignment="Top" FontFamily="Yu Gothic UI Semibold" FontSize="20"/>
+        <Label Content="Last dried" HorizontalAlignment="Center" Margin="0,114,0,0" VerticalAlignment="Top" FontFamily="Yu Gothic UI Semibold" FontSize="20"/>
+        <Label Content="Low" HorizontalAlignment="Left" Margin="1048,114,0,0" VerticalAlignment="Top" FontFamily="Yu Gothic UI Semibold" FontSize="20"/>
+        <Rectangle HorizontalAlignment="Left" Height="643" Margin="1275,110,0,0" Stroke="Black" VerticalAlignment="Top" Width="515" RadiusX="30" RadiusY="30"/>
+        <TextBox HorizontalAlignment="Left" Height="35" Margin="1310,147,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="445"/>
+        <Label Content="Brand" HorizontalAlignment="Left" Height="29" Margin="1306,123,0,0" VerticalAlignment="Top" Width="137" RenderTransformOrigin="0.356,0.388"/>
+        <Label Content="Material" HorizontalAlignment="Left" Margin="1306,187,0,0" VerticalAlignment="Top" Width="125" Height="23"/>
+        <ComboBox HorizontalAlignment="Left" Margin="1312,210,0,0" VerticalAlignment="Top" Width="445" Height="35"/>
+        <Label Content="Type / hardness" HorizontalAlignment="Left" Margin="1310,250,0,0" VerticalAlignment="Top" Width="108"/>
+        <ComboBox HorizontalAlignment="Left" Margin="1312,276,0,0" VerticalAlignment="Top" Width="446" Height="35"/>
+        <Label Content="Type / hardness" HorizontalAlignment="Left" Margin="1310,316,0,0" VerticalAlignment="Top" Width="108"/>
+        <TextBox TextWrapping="Wrap" Text="TextBox" Width="120"/>
+        <TextBox HorizontalAlignment="Left" Margin="1312,342,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="444" Height="35"/>
+        <Label Content="Type / hardness" HorizontalAlignment="Left" Margin="1310,0,0,0" VerticalAlignment="Center" Width="108"/>
     </Grid>
 </Window>
