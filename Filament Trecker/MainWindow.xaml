@@ -9,7 +9,7 @@
     <Grid Margin="0,0,0,-6">
         <Rectangle HorizontalAlignment="Left" Height="77" Stroke="Black" VerticalAlignment="Top" Width="1900" Fill="#FF17233C"/>
         <Label Content="Filament Tracker" HorizontalAlignment="Left" Height="77" Margin="10,0,0,0" VerticalAlignment="Top" Width="445" Foreground="#FFF75D1A" FontSize="48" FontFamily="Artifakt Element Black"/>
-        <ListBox HorizontalAlignment="Left" Height="592" Margin="34,161,0,0" VerticalAlignment="Top" Width="1100" d:ItemsSource="{d:SampleData ItemCount=5}"/>
+        <ListBox HorizontalAlignment="Left" Height="592" Margin="34,161,0,0" VerticalAlignment="Top" Width="1100" d:ItemsSource="{d:SampleData ItemCount=5}" SelectionChanged="ListBox_SelectionChanged"/>
         <Rectangle HorizontalAlignment="Left" Height="51" Margin="34,110,0,0" VerticalAlignment="Top" Width="1100" Fill="#FFF75D1A"/>
         <Label Content="Brand" HorizontalAlignment="Left" Margin="48,114,0,0" VerticalAlignment="Top" FontSize="20" FontFamily="Yu Gothic UI Semibold"/>
         <Label Content="Material" HorizontalAlignment="Left" Margin="181,114,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.218,-0.029" FontSize="20" FontFamily="Yu Gothic UI Semibold"/>
@@ -20,14 +20,16 @@
         <Label Content="Last dried" HorizontalAlignment="Center" Margin="0,114,0,0" VerticalAlignment="Top" FontFamily="Yu Gothic UI Semibold" FontSize="20"/>
         <Label Content="Low" HorizontalAlignment="Left" Margin="1048,114,0,0" VerticalAlignment="Top" FontFamily="Yu Gothic UI Semibold" FontSize="20"/>
         <Rectangle HorizontalAlignment="Left" Height="643" Margin="1155,114,0,0" Stroke="Black" VerticalAlignment="Top" Width="365" RadiusX="30" RadiusY="30"/>
-        <TextBox HorizontalAlignment="Left" Height="35" Margin="1170,147,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="330"/>
         <Label Content="Brand" HorizontalAlignment="Left" Height="29" Margin="1168,123,0,0" VerticalAlignment="Top" Width="137" RenderTransformOrigin="0.356,0.388"/>
         <Label Content="Material" HorizontalAlignment="Left" Margin="1168,187,0,0" VerticalAlignment="Top" Width="126" Height="23"/>
-        <ComboBox HorizontalAlignment="Left" Margin="1170,210,0,0" VerticalAlignment="Top" Width="330" Height="35"/>
-        <Label Content="Type / hardness" HorizontalAlignment="Left" Margin="1168,250,0,0" VerticalAlignment="Top" Width="108"/>
-        <ComboBox HorizontalAlignment="Left" Margin="1172,276,0,0" VerticalAlignment="Top" Width="328" Height="35"/>
-        <Label Content="Type / hardness" HorizontalAlignment="Left" Margin="1168,316,0,0" VerticalAlignment="Top" Width="108"/>
-        <TextBox HorizontalAlignment="Left" Margin="1174,342,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="326" Height="35"/>
-        <Label Content="Type / hardness" HorizontalAlignment="Left" Margin="1168,0,0,0" VerticalAlignment="Center" Width="108"/>
+        <ComboBox HorizontalAlignment="Left" Margin="1172,210,0,0" VerticalAlignment="Top" Width="330" Height="25"/>
+        <Label Content="Type / hardness" HorizontalAlignment="Left" Margin="1168,250,0,0" VerticalAlignment="Top" Width="108" Height="26"/>
+        <ComboBox HorizontalAlignment="Left" Margin="1172,276,0,0" VerticalAlignment="Top" Width="328" Height="5"/>
+        <Label Content="Type / hardness" HorizontalAlignment="Left" Margin="1168,316,0,0" VerticalAlignment="Top" Width="88"/>
+        <TextBox HorizontalAlignment="Left" Margin="1172,342,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="326" Height="35"/>
+        <Label Content="Type / hardness" HorizontalAlignment="Left" Margin="1172,0,0,0" VerticalAlignment="Center" Width="108"/>
+        <ComboBox HorizontalAlignment="Left" Margin="1172,145,0,0" VerticalAlignment="Top" Width="330" Height="25"/>
+        <Button x:Name="btnNew" Content="New&#xD;&#xA;" HorizontalAlignment="Left" Margin="1166,644,0,0" VerticalAlignment="Top" Height="35" Width="70" Click="Button_Click"/>
+        <Button x:Name="btnDelete" Content="Delete&#xD;&#xA;" HorizontalAlignment="Left" Margin="1163,691,0,0" VerticalAlignment="Top" Height="31" Width="80"/>
     </Grid>
 </Window>
