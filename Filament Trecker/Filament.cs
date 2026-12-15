@@ -17,5 +17,6 @@ using System.Windows.Media.Media3D;
             public double FullWeight { get; set; }
             public double LeftWeight { get; set; }
             public DateTime? LastDried { get; set; }
-        }
+        public override string ToString() => $"{Name} ------ {Material}------- {Type} ------- {LeftWeight}g--------{Price}€------{LastDried?.ToString("dd.MM.yyyy")}";
     }
+}

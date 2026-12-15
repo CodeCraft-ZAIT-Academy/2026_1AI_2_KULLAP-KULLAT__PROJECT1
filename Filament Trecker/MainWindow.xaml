@@ -12,11 +12,10 @@
             <ColumnDefinition Width="1069*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Horný panel -->
+
         <Rectangle HorizontalAlignment="Stretch" Height="77" Stroke="Black" VerticalAlignment="Top" Fill="#FF17233C" Grid.ColumnSpan="2"/>
         <Label Content="Filament Tracker" HorizontalAlignment="Left" Height="77" Margin="10,0,0,0" VerticalAlignment="Top" Width="445" Foreground="#FFF75D1A" FontSize="48" FontFamily="Artifakt Element Black" Grid.ColumnSpan="2"/>
 
-        <!-- Hlavička zoznamu -->
         <Rectangle HorizontalAlignment="Left" Height="51" Margin="34,110,0,0" VerticalAlignment="Top" Width="1100" Fill="#FFF75D1A" Grid.ColumnSpan="2"/>
         <Label Content="Brand" HorizontalAlignment="Left" Margin="48,114,0,0" VerticalAlignment="Top" FontSize="20" FontFamily="Yu Gothic UI Semibold"/>
         <Label Content="Material" HorizontalAlignment="Left" Margin="181,114,0,0" VerticalAlignment="Top" FontSize="20" FontFamily="Yu Gothic UI Semibold"/>
@@ -27,42 +26,42 @@
         <Label Content="Price (€)" HorizontalAlignment="Left" Margin="370,114,0,0" VerticalAlignment="Top" FontFamily="Yu Gothic UI Semibold" FontSize="20" Grid.Column="1"/>
         <Label Content="Low" HorizontalAlignment="Left" Margin="567,114,0,0" VerticalAlignment="Top" FontFamily="Yu Gothic UI Semibold" FontSize="20" Grid.Column="1"/>
 
-        <!-- Zoznam -->
-        <ListBox x:Name="ListZoznam" HorizontalAlignment="Left" Height="592" Margin="34,161,0,0" VerticalAlignment="Top" Width="1100" d:ItemsSource="{d:SampleData ItemCount=5}" SelectionChanged="ListBox_SelectionChanged" Grid.ColumnSpan="2"/>
 
-        <!-- Pravý formulár -->
+        <ListBox x:Name="ListZoznam" HorizontalAlignment="Left" Height="592" Margin="34,161,0,0" VerticalAlignment="Top" Width="1100" d:ItemsSource="{d:SampleData ItemCount=5}" SelectionChanged="ListBox_SelectionChanged" Grid.ColumnSpan="2" FontSize="24" FontFamily="Arial Black"/>
+
+
         <Rectangle HorizontalAlignment="Left" Height="643" Margin="674,114,0,0" Stroke="Black" VerticalAlignment="Top" Width="365" RadiusX="30" RadiusY="30" Grid.Column="1"/>
 
         <Label Content="Brand" HorizontalAlignment="Left" Height="29" Margin="691,126,0,0" VerticalAlignment="Top" Width="137" Grid.Column="1"/>
-        <ComboBox x:Name="cmbBrand" HorizontalAlignment="Left" Margin="691,155,0,0" VerticalAlignment="Top" Width="330" Height="26" SelectedIndex="0" SelectionChanged="ComboBox_SelectionChanged" Grid.Column="1">
-            <ComboBoxItem Content="Bambu Lab"/>
-            <ComboBoxItem Content="Prusament"/>
-            <ComboBoxItem Content="SUNLU"/>
-            <ComboBoxItem Content="Elegoo"/>
-        </ComboBox>
 
         <Label Content="Material" HorizontalAlignment="Left" Margin="691,190,0,0" VerticalAlignment="Top" Width="126" Height="23" Grid.Column="1"/>
-        <ComboBox x:Name="cmbMaterial" HorizontalAlignment="Left" Margin="691,216,0,0" VerticalAlignment="Top" Width="330" Height="26" SelectedIndex="0" Grid.Column="1">
-            <ComboBoxItem Content="PLA"/>
-            <ComboBoxItem Content="PLA+"/>
-            <ComboBoxItem Content="PETG"/>
-            <ComboBoxItem Content="TPU"/>
-        </ComboBox>
 
         <Label Content="Type / hardness" HorizontalAlignment="Left" Margin="691,250,0,0" VerticalAlignment="Top" Width="150" Height="26" Grid.Column="1"/>
-        <ComboBox x:Name="cmbHardness" HorizontalAlignment="Left" Margin="691,278,0,0" VerticalAlignment="Top" Width="330" Height="26" Grid.Column="1">
-            <ComboBoxItem Content="Standard"/>
-            <ComboBoxItem Content="Matte"/>
-            <ComboBoxItem Content="95A"/>
-        </ComboBox>
 
         <Label Content="Note / Color" HorizontalAlignment="Left" Margin="691,316,0,0" VerticalAlignment="Top" Width="150" Grid.Column="1"/>
         <TextBox x:Name="txtNote" HorizontalAlignment="Left" Margin="691,344,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="330" Height="35" Grid.Column="1"/>
 
-        <Label Content="Last dried" HorizontalAlignment="Left" Margin="691,448,0,0" VerticalAlignment="Top" Width="120" Grid.Column="1"/>
-        <DatePicker x:Name="dpLastDried" HorizontalAlignment="Left" Height="35" Margin="691,479,0,0" VerticalAlignment="Top" Width="220" Grid.Column="1"/>
+        <Label Content="Last dried" HorizontalAlignment="Left" Margin="801,660,0,0" VerticalAlignment="Top" Width="120" Grid.Column="1"/>
+        <DatePicker x:Name="dpLastDried" HorizontalAlignment="Left" Height="35" Margin="801,691,0,0" VerticalAlignment="Top" Width="220" Grid.Column="1"/>
 
         <Button x:Name="btnNew" Content="New" HorizontalAlignment="Left" Margin="691,644,0,0" VerticalAlignment="Top" Height="35" Width="80" Click="Button_Click" Grid.Column="1"/>
         <Button x:Name="btnDelete" Content="Delete" HorizontalAlignment="Left" Margin="691,691,0,0" VerticalAlignment="Top" Height="35" Width="80" Click="btnDelete_Click" Grid.Column="1"/>
+        <TextBox x:Name="txtboxBrand" TextWrapping="Wrap" Margin="691,155,48,594" Grid.Column="1" FontSize="14"/>
+        <ComboBox x:Name="cmbMaterial" Grid.Column="1" HorizontalAlignment="Left" Height="32" Margin="691,218,0,0" VerticalAlignment="Top" Width="330" SelectionChanged="cmbMaterial_SelectionChanged">
+            <ComboBoxItem Content="Pla"/>
+            <ComboBoxItem Content="Petg"/>
+            <ComboBoxItem Content="Tpu"/>
+            <ComboBoxItem Content="Abs"/>
+
+        </ComboBox>
+        <ComboBox x:Name="cmbType" Grid.Column="1" HorizontalAlignment="Left" Height="32" Margin="691,284,0,0" VerticalAlignment="Top" Width="330">
+
+        </ComboBox>
+        <Label Content="New spool grams:" HorizontalAlignment="Left" Margin="691,392,0,0" VerticalAlignment="Top" Width="150" Grid.Column="1"/>
+        <TextBox x:Name="txtFullSpool" HorizontalAlignment="Left" Margin="691,418,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="330" Height="35" Grid.Column="1"/>
+        <Label Content="Left weight :&#xD;&#xA;" HorizontalAlignment="Left" Margin="691,457,0,0" VerticalAlignment="Top" Width="150" Grid.Column="1" Height="29" RenderTransformOrigin="0.513,0.939"/>
+        <TextBox x:Name="txtLeftSpool" HorizontalAlignment="Left" Margin="691,486,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="330" Height="35" Grid.Column="1" TextChanged="txtLeftSpool_TextChanged"/>
+        <Label Content="Price of filament €" HorizontalAlignment="Left" Margin="691,526,0,0" VerticalAlignment="Top" Width="150" Grid.Column="1" Height="29" RenderTransformOrigin="0.513,0.939"/>
+        <TextBox x:Name="txtPrice" HorizontalAlignment="Left" Margin="691,555,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="330" Height="35" Grid.Column="1" TextChanged="txtLeftSpool_TextChanged"/>
     </Grid>
 </Window>
