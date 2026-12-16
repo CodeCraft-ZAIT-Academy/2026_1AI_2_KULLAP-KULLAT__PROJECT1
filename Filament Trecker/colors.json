@@ -1,0 +1,42 @@
+[
+  {
+    "Name": "Black",
+    "Hex": "#1A1A1A"
+  },
+  {
+    "Name": "White",
+    "Hex": "#F5F5F5"
+  },
+  {
+    "Name": "Red",
+    "Hex": "#E53935"
+  },
+  {
+    "Name": "Blue",
+    "Hex": "#1E88E5"
+  },
+  {
+    "Name": "Dark Blue",
+    "Hex": "#1565C0"
+  },
+  {
+    "Name": "Green",
+    "Hex": "#43A047"
+  },
+  {
+    "Name": "Yellow",
+    "Hex": "#FDD835"
+  },
+  {
+    "Name": "Orange",
+    "Hex": "#FB8C00"
+  },
+  {
+    "Name": "Gray",
+    "Hex": "#808080"
+  },
+  {
+    "Name": "Galaxy Black",
+    "Hex": "#494546"
+  }
+]

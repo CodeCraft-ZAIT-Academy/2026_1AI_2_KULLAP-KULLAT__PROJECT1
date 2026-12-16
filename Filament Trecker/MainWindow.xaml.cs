@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -21,6 +22,7 @@ namespace Filament_Trecker
         {
             InitializeComponent();
             ListZoznam.ItemsSource = filaments;
+            NacitajFarby();
         }
 
 
@@ -28,7 +30,6 @@ namespace Filament_Trecker
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(txtboxBrand.Text)
-           &&!string.IsNullOrWhiteSpace(txtFullSpool.Text)
            && !string.IsNullOrWhiteSpace(txtPrice.Text) 
            &&  !string.IsNullOrWhiteSpace(txtLeftSpool.Text) &&
            cmbMaterial.SelectedItem is not null &&
@@ -37,7 +38,6 @@ namespace Filament_Trecker
                 string Nazov = txtboxBrand.Text;
                 string Matros = (cmbMaterial.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? string.Empty;
                 string tip = (cmbType.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? cmbType.SelectedItem?.ToString() ?? string.Empty;
-                int fullweight = int.Parse(txtFullSpool.Text);
                 int leftweight = int.Parse(txtLeftSpool.Text);
                 double price = double.Parse(txtPrice.Text);
 
@@ -135,10 +135,63 @@ namespace Filament_Trecker
                 filaments.Remove(vybranyFilament);
                 ListZoznam.Items.Refresh();
             }
+        }
+        
+        public List<ColorOption> _farby = new();
 
+        public void NacitajFarby()
+        {
+            string colors_json = @"C:\Users\xenox\source\Dual\Filament Trecker\Filament Trecker\colors.json";
 
+            if (File.Exists(colors_json))
+            {
+                string json = File.ReadAllText(colors_json);
+                _farby = JsonSerializer.Deserialize<List<ColorOption>>(json) ?? new List<ColorOption>();
+                ColorComboBox.ItemsSource = _farby.Select(f => f.Name).ToList();
+            }
+        }
 
+        public void AktualizujStvorcek(string text)
+        {
+            var najdena = _farby.FirstOrDefault(f =>
+                f.Name.Equals(text.Trim(), StringComparison.OrdinalIgnoreCase));
+
+            if (najdena != null)
+            {
+                ColorSquare.Background = (Brush)new BrushConverter().ConvertFromString(najdena.Hex)!;
+            }
+            else
+            {
+                ColorSquare.Background = Brushes.Transparent;
+            }
+        }
+
+        public void ColorComboBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            AktualizujStvorcek(ColorComboBox.Text);
+
+            var zoznam = CollectionViewSource.GetDefaultView(ColorComboBox.ItemsSource);
+            if (zoznam == null) return;
+
+            string hladanyText = ColorComboBox.Text;
+
+            zoznam.Filter = polozka =>
+                string.IsNullOrWhiteSpace(hladanyText) ||
+                polozka.ToString()!.Contains(hladanyText, StringComparison.OrdinalIgnoreCase);
+
+            if (!string.IsNullOrWhiteSpace(hladanyText))
+            {
+                ColorComboBox.IsDropDownOpen = true;
+            }
+        }
+
+        private void ComboBoxItem_Selected(object sender, RoutedEventArgs e)
+        {
 
         }
     }
 }
+
+
+
+      
